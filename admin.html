@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Citadel - Andrew Cares Village</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* --- CSS STYLES --- */
+
+        /* 1. Global Styles & Variables */
+        :root {
+            --background-color: #F4F2ED;
+            --text-primary: #333333;
+            --text-secondary: #555555;
+            --color-primary: #B38B00;
+            /* Rich Gold */
+            --color-secondary: #001F3F;
+            /* Deep Navy Blue */
+            --card-bg: #FFFFFF;
+            --border-color: #EAEAEA;
+            --hover-bg: #F9F9F9;
+            --danger-color: #D32F2F;
+            --warn-color: #FFA000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* 2. Admin Layout */
+        .admin-layout {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* 3. Sidebar Navigation */
+        .sidebar {
+            width: 260px;
+            background-color: var(--color-secondary);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .sidebar-nav {
+            flex-grow: 1;
+            padding: 1rem 0;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            transition: background-color 0.3s, color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link.active {
+            background-color: var(--color-primary);
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .nav-link i {
+            width: 30px;
+            font-size: 1.1rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logout-button {
+            background: none;
+            border: none;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* 4. Main Content Area */
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--color-secondary);
+        }
+
+        /* 5. Widget & Table Styles */
+        .widget {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .widget-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table th {
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .data-table td .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .data-table td .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .table-actions button {
+            background: none;
+            border: 1px solid;
+            border-radius: 5px;
+            padding: 0.4rem 0.8rem;
+            cursor: pointer;
+            margin-right: 0.5rem;
+            font-weight: 500;
+        }
+
+        .btn-warn {
+            border-color: var(--warn-color);
+            color: var(--warn-color);
+        }
+
+        .btn-warn:hover {
+            background-color: var(--warn-color);
+            color: white;
+        }
+
+        .btn-block {
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        .btn-block:hover {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-approve {
+            border-color: #2e7d32;
+            color: #2e7d32;
+        }
+
+        .btn-approve:hover {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        .btn-reject {
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        .btn-reject:hover {
+            background-color: var(--danger-color);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">Admin Citadel</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a class="nav-link active" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a class="nav-link" data-page="users"><i class="fas fa-users"></i> User Management</a>
+                <a class="nav-link" data-page="courses"><i class="fas fa-book-open"></i> Course Approvals</a>
+                <a class="nav-link" data-page="moderation"><i class="fas fa-gavel"></i> Moderation Queue</a>
+                <a class="nav-link" data-page="live"><i class="fas fa-video"></i> Live Events</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutButton" class="logout-button">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="page-dashboard" class="page-content active">
+                <div class="page-header">
+                    <h1>Welcome, Administrator</h1>
+                </div>
+                <div class="widget">
+                    <h2 class="widget-title">Platform Overview</h2>
+                    <p>High-level statistics will be displayed here.</p>
+                </div>
+            </div>
+
+            <!-- User Management Page -->
+            <div id="page-users" class="page-content">
+                <div class="page-header">
+                    <h1>User Management</h1>
+                </div>
+                <div class="widget">
+                    <h2 class="widget-title">All Users</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Tier</th>
+                                <th>Role</th>
+                                <th>Warnings</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- User data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Course Approvals Page -->
+            <div id="page-courses" class="page-content">
+                <div class="page-header">
+                    <h1>Course Approvals</h1>
+                </div>
+                <div class="widget">
+                    <h2 class="widget-title">Pending Review</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Course Title</th>
+                                <th>Instructor</th>
+                                <th>Discipline</th>
+                                <th>Level</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="coursesTableBody">
+                            <!-- Course data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Moderation Queue Page -->
+            <div id="page-moderation" class="page-content">
+                <div class="page-header">
+                    <h1>Moderation Queue</h1>
+                </div>
+                <div class="widget">
+                    <h2 class="widget-title">Reported Content</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Reported User</th>
+                                <th>Reported By</th>
+                                <th>Reason</th>
+                                <th>Message Snippet</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="moderationTableBody">
+                            <!-- Moderation data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Live Events Page -->
+            <div id="page-live" class="page-content">
+                <div class="page-header">
+                    <h1>Live Events</h1>
+                </div>
+                <div class="widget">
+                    <h2 class="widget-title">Manage Live Streams</h2>
+                    <p>Functionality to start, schedule, and manage live events will be here.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+        <!-- JAVASCRIPT -->
+        <script type="module">
+            // --- Firebase SDK Imports ---
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+            import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+            import { getFirestore, doc, getDoc, collection, getDocs, query, where, updateDoc } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+            // --- Firebase Configuration ---
+           const firebaseConfig = {
+  apiKey: "AIzaSyAM8S_LtlBaqfp7WoU6xLdaEMIyW_cZHRc",
+  authDomain: "andrew-cares-village-f4cb6.firebaseapp.com",
+  projectId: "andrew-cares-village-f4cb6",
+  storageBucket: "andrew-cares-village-f4cb6.firebasestorage.app",
+  messagingSenderId: "255087116955",
+  appId: "1:255087116955:web:84360ee1f13888f9b83c3e"
+};
+
+            // --- Initialize Firebase ---
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app);
+
+            // --- DOM Elements ---
+            const logoutButton = document.getElementById('logoutButton');
+            const usersTableBody = document.getElementById('usersTableBody');
+            const coursesTableBody = document.getElementById('coursesTableBody');
+            const moderationTableBody = document.getElementById('moderationTableBody');
+
+            // --- Authentication & Authorization ---
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    const userDocRef = doc(db, "users", user.uid);
+                    const userDocSnap = await getDoc(userDocRef);
+
+                    if (userDocSnap.exists()) {
+                        const userData = userDocSnap.data();
+                        // **AUTHORIZATION CHECK**
+                        if (userData.role !== 'admin') {
+                            alert("Access Denied. This page is for administrators only.");
+                            window.location.href = 'home.html';
+                            return;
+                        }
+                        initializeAdminPanel();
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                } else {
+                    window.location.href = 'index.html';
+                }
+            });
+
+            function initializeAdminPanel() {
+                setupNavigation();
+                loadUsers();
+                loadCoursesForApproval();
+                loadModerationQueue();
+            }
+
+            // --- Navigation ---
+            function setupNavigation() {
+                const navLinks = document.querySelectorAll('.nav-link');
+                const pages = document.querySelectorAll('.page-content');
+
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        const pageId = link.getAttribute('data-page');
+
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+
+                        pages.forEach(p => p.classList.remove('active'));
+                        document.getElementById(`page-${pageId}`).classList.add('active');
+                    });
+                });
+            }
+
+            // --- Data Loading Functions ---
+            async function loadUsers() {
+                usersTableBody.innerHTML = '<tr><td colspan="6">Loading users...</td></tr>';
+                const usersSnapshot = await getDocs(collection(db, "users"));
+                usersTableBody.innerHTML = '';
+                usersSnapshot.forEach(doc => {
+                    const user = doc.data();
+                    if (user.role === 'admin') return; // Don't show admin in the list
+                    const row = document.createElement('tr');
+                    const avatarUrl = user.avatarUrl || `https://via.placeholder.com/40/001F3F/FFFFFF?text=${user.name.charAt(0)}`;
+                    row.innerHTML = `
+                            <td>
+                                <div class="user-info">
+                                    <img src="${avatarUrl}" alt="${user.name}" class="user-avatar">
+                                    <span>${user.name}</span>
+                                </div>
+                            </td>
+                            <td>${user.email}</td>
+                            <td>${user.membershipTier}</td>
+                            <td>${user.role}</td>
+                            <td>${user.warnings || 0}</td>
+                            <td class="table-actions">
+                                <button class="btn-warn" data-uid="${doc.id}">Warn</button>
+                                <button class="btn-block" data-uid="${doc.id}">Block</button>
+                            </td>
+                        `;
+                    usersTableBody.appendChild(row);
+                });
+                addTableButtonListeners();
+            }
+
+            async function loadCoursesForApproval() {
+                coursesTableBody.innerHTML = '<tr><td colspan="5">Loading courses...</td></tr>';
+                const q = query(collection(db, "courses"), where("status", "==", "pending_review"));
+                const coursesSnapshot = await getDocs(q);
+                coursesTableBody.innerHTML = '';
+                if (coursesSnapshot.empty) {
+                    coursesTableBody.innerHTML = '<tr><td colspan="5">No courses are pending review.</td></tr>';
+                    return;
+                }
+                coursesSnapshot.forEach(doc => {
+                    const course = doc.data();
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                            <td>${course.title}</td>
+                            <td>${course.instructorName}</td>
+                            <td>${course.discipline}</td>
+                            <td>${course.level}</td>
+                            <td class="table-actions">
+                                <button class="btn-approve" data-cid="${doc.id}">Approve</button>
+                                <button class="btn-reject" data-cid="${doc.id}">Reject</button>
+                            </td>
+                        `;
+                    coursesTableBody.appendChild(row);
+                });
+                addTableButtonListeners();
+            }
+
+            async function loadModerationQueue() {
+                moderationTableBody.innerHTML = '<tr><td colspan="5">Loading moderation queue...</td></tr>';
+                const q = query(collection(db, "moderation_alerts"));
+                const alertsSnapshot = await getDocs(q);
+                moderationTableBody.innerHTML = '';
+                if (alertsSnapshot.empty) {
+                    moderationTableBody.innerHTML = '<tr><td colspan="5">The moderation queue is empty.</td></tr>';
+                    return;
+                }
+                alertsSnapshot.forEach(doc => {
+                    const alert = doc.data();
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                            <td>${alert.reportedUserName}</td>
+                            <td>${alert.reporterName}</td>
+                            <td>${alert.reason}</td>
+                            <td><em>"${alert.messageSnippet}"</em></td>
+                            <td class="table-actions">
+                                <button class="btn-warn" data-uid="${alert.reportedUserId}">Warn User</button>
+                                <button class="btn-block" data-uid="${alert.reportedUserId}">Block User</button>
+                            </td>
+                        `;
+                    moderationTableBody.appendChild(row);
+                });
+                addTableButtonListeners();
+            }
+
+            // --- Action Handlers ---
+            function addTableButtonListeners() {
+                document.querySelectorAll('.btn-warn').forEach(btn => btn.addEventListener('click', handleWarnUser));
+                document.querySelectorAll('.btn-block').forEach(btn => btn.addEventListener('click', handleBlockUser));
+                document.querySelectorAll('.btn-approve').forEach(btn => btn.addEventListener('click', handleApproveCourse));
+                document.querySelectorAll('.btn-reject').forEach(btn => btn.addEventListener('click', handleRejectCourse));
+            }
+
+            async function handleWarnUser(e) {
+                const uid = e.target.dataset.uid;
+                if (!confirm(`Are you sure you want to issue a warning to user ${uid}?`)) return;
+
+                const userRef = doc(db, "users", uid);
+                const userSnap = await getDoc(userRef);
+                const currentWarnings = userSnap.data().warnings || 0;
+
+                if (currentWarnings >= 2) {
+                    alert("This user already has 2 warnings. The next action should be to block them.");
+                    handleBlockUser(e);
+                } else {
+                    await updateDoc(userRef, { warnings: currentWarnings + 1 });
+                    alert("Warning issued.");
+                    loadUsers();
+                }
+            }
+
+            async function handleBlockUser(e) {
+                const uid = e.target.dataset.uid;
+                if (!confirm(`Are you sure you want to BLOCK user ${uid}? This is irreversible.`)) return;
+
+                const userRef = doc(db, "users", uid);
+                await updateDoc(userRef, { isBlocked: true });
+                alert("User has been blocked.");
+                loadUsers();
+            }
+
+            async function handleApproveCourse(e) {
+                const cid = e.target.dataset.cid;
+                if (!confirm(`Approve this course? It will become visible to eligible users.`)) return;
+
+                const courseRef = doc(db, "courses", cid);
+                await updateDoc(courseRef, { status: "published" });
+                alert("Course approved and published.");
+                loadCoursesForApproval();
+            }
+
+            async function handleRejectCourse(e) {
+                const cid = e.target.dataset.cid;
+                if (!confirm(`Reject this course? It will be returned to the instructor as a draft.`)) return;
+
+                const courseRef = doc(db, "courses", cid);
+                await updateDoc(courseRef, { status: "draft" });
+                alert("Course rejected and returned to drafts.");
+                loadCoursesForApproval();
+            }
+
+            // --- Logout ---
+            logoutButton.addEventListener('click', () => {
+                signOut(auth).then(() => {
+                    window.location.href = 'index.html';
+                });
+            });
+
+        </script>
+        </body>
+        
+        </html>

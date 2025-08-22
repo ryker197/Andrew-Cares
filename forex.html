@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forex Training Dojo - Andrew Cares Village</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:wght@400;700&family=Montserrat:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* --- CSS STYLES --- */
+
+        /* 1. Global Styles & Variables */
+        :root {
+            --background-color: #F4F2ED;
+            --text-primary: #333333;
+            --text-secondary: #555555;
+            --color-primary: #B38B00;
+            /* Rich Gold */
+            --color-secondary: #001F3F;
+            /* Deep Navy Blue */
+            --card-bg: #FFFFFF;
+            --border-color: #EAEAEA;
+            --hover-bg: #F9F9F9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 2. Header Styles (Consistent with home.html) */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .main-nav a {
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.3s, border-bottom-color 0.3s;
+        }
+
+        .main-nav a:hover {
+            color: var(--color-primary);
+        }
+
+        .main-nav a.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .user-profile {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+        }
+
+        .user-name {
+            font-weight: 500;
+        }
+
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            width: 200px;
+            overflow: hidden;
+            z-index: 1001;
+        }
+
+        .user-profile:hover .profile-dropdown {
+            display: block;
+        }
+
+        .profile-dropdown a,
+        .profile-dropdown button {
+            display: block;
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .profile-dropdown a:hover,
+        .profile-dropdown button:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .profile-dropdown .logout-button {
+            color: #D32F2F;
+        }
+
+        /* 3. Dojo Page Specific Styles */
+        .dojo-main {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .dojo-hero {
+            text-align: center;
+            padding: 3rem 0;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            margin-bottom: 3rem;
+        }
+
+        .dojo-hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: var(--color-secondary);
+        }
+
+        .dojo-hero p {
+            font-family: 'Lora', serif;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 1rem auto 0 auto;
+        }
+
+        .level-category {
+            margin-bottom: 3rem;
+        }
+
+        .level-category h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.7rem;
+        }
+
+        .level-category .level-description {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-card.locked {
+            opacity: 0.7;
+            background-color: #fafafa;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .card-header h3 {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-right: 1rem;
+        }
+
+        .access-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .access-status.full-access {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .access-status.limited-access {
+            background-color: #e0f2f7;
+            color: #0288d1;
+        }
+
+        .access-status.locked {
+            background-color: #ffe0b2;
+            color: #ef6c00;
+        }
+
+        .course-instructor {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .card-footer {
+            border-top: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 700;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .btn-view-course {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-view-course:hover {
+            background-color: #9c7a00;
+        }
+
+        .btn-upgrade {
+            background-color: #ef6c00;
+            color: white;
+        }
+
+        .btn-upgrade:hover {
+            background-color: #e65100;
+        }
+
+        /* Skeleton Loader */
+        .skeleton {
+            animation: skeleton-loading 1s linear infinite alternate;
+        }
+
+        @keyframes skeleton-loading {
+            0% {
+                background-color: hsl(200, 20%, 80%);
+            }
+
+            100% {
+                background-color: hsl(200, 20%, 95%);
+            }
+        }
+
+        .skeleton-card {
+            height: 250px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. HTML: Header -->
+    <header class="main-header">
+        <a href="home.html" class="logo">Andrew Cares Village</a>
+        <nav class="main-nav">
+            <a href="home.html">Home</a>
+            <a href="forex.html" class="active">Forex Training</a>
+            <a href="fitness.html">Fitness Training</a>
+            <a href="karate.html">Karate Training</a>
+        </nav>
+        <div class="header-actions">
+            <div id="userProfile" class="user-profile">
+                <img id="userAvatar" src="" alt="User Avatar" class="user-avatar">
+                <span id="userName" class="user-name">Loading...</span>
+                <div class="profile-dropdown">
+                    <a href="profile.html">My Profile</a>
+                    <a href="messages.html">Messages</a>
+                    <button id="logoutButton" class="logout-button">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HTML: Main Content -->
+    <main class="dojo-main">
+        <section class="dojo-hero">
+            <h1>Forex Training Dojo</h1>
+            <p>Uncover the secrets of financial mastery through ancient wisdom and modern techniques.</p>
+        </section>
+
+        <section class="courses-section">
+            <!-- Beginner Courses -->
+            <div class="level-category">
+                <h2>Beginner: Laying the Foundation</h2>
+                <p class="level-description">Start your journey here. Understand the core principles and build a solid
+                    base for success.</p>
+                <div class="course-grid" id="beginner-courses">
+                    <!-- Skeleton Loaders -->
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                </div>
+            </div>
+
+            <!-- Intermediate Courses -->
+            <div class="level-category">
+                <h2>Intermediate: Sharpening Your Skills</h2>
+                <p class="level-description">Refine your techniques and deepen your understanding with advanced concepts
+                    and strategies.</p>
+                <div class="course-grid" id="intermediate-courses">
+                    <!-- Skeleton Loaders -->
+                    <div class="skeleton skeleton-card"></div>
+                </div>
+            </div>
+
+            <!-- Advanced Courses -->
+            <div class="level-category">
+                <h2>Advanced: Achieving Mastery</h2>
+                <p class="level-description">Push your boundaries and unlock your full potential with expert-level
+                    strategies and market insights.</p>
+                <div class="course-grid" id="advanced-courses">
+                    <!-- Skeleton Loaders -->
+                    <div class="skeleton skeleton-card"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script type="module">
+        // --- Firebase SDK Imports ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc, collection, getDocs, query, where, orderBy } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+        // --- Firebase Configuration ---
+    const firebaseConfig = {
+            apiKey: "AIzaSyAM8S_LtlBaqfp7WoU6xLdaEMIyW_cZHRc",
+            authDomain: "andrew-cares-village-f4cb6.firebaseapp.com",
+            projectId: "andrew-cares-village-f4cb6",
+            storageBucket: "andrew-cares-village-f4cb6.firebasestorage.app",
+            messagingSenderId: "255087116955",
+            appId: "1:255087116955:web:84360ee1f13888f9b83c3e"
+        };
+
+
+        // --- Initialize Firebase ---
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // --- Global State ---
+        let currentUser = null;
+        let currentUserData = null;
+
+        // --- Page-Specific Configuration ---
+        // IMPORTANT: Change this variable for fitness.html and karate.html
+        const CURRENT_DISCIPLINE = "Forex";
+
+        // --- DOM Elements ---
+        const userNameEl = document.getElementById('userName');
+        const userAvatarEl = document.getElementById('userAvatar');
+        const logoutButton = document.getElementById('logoutButton');
+
+        // --- Authentication Observer ---
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                const userDocRef = doc(db, "users", user.uid);
+                const userDocSnap = await getDoc(userDocRef);
+
+                if (userDocSnap.exists()) {
+                    currentUserData = userDocSnap.data();
+
+                    // Standard access control checks
+                    if (currentUserData.membershipStatus === 'pending') {
+                        alert("Your membership payment is pending. Please complete your contribution.");
+                        window.location.href = 'charter.html';
+                        return;
+                    }
+                    if (currentUserData.isBlocked) {
+                        alert("Your account has been blocked due to community guideline violations.");
+                        signOut(auth);
+                        return;
+                    }
+
+                    // Update UI and load courses
+                    updateHeaderUI();
+                    loadCourses();
+
+                } else {
+                    console.error("User exists in Auth, but not in Firestore. Redirecting.");
+                    window.location.href = 'index.html';
+                }
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        function updateHeaderUI() {
+            userNameEl.textContent = currentUserData.name;
+            userAvatarEl.src = currentUserData.avatarUrl || 'https://via.placeholder.com/150/001F3F/FFFFFF?text=' + currentUserData.name.charAt(0);
+        }
+
+        // --- Course Loading Logic ---
+        async function loadCourses() {
+            const courseGrids = {
+                Beginner: document.getElementById('beginner-courses'),
+                Intermediate: document.getElementById('intermediate-courses'),
+                Advanced: document.getElementById('advanced-courses')
+            };
+
+            try {
+                const coursesRef = collection(db, "courses");
+                const q = query(coursesRef,
+                    where("discipline", "==", CURRENT_DISCIPLINE),
+                    where("status", "in", ["published", "early_access"]),
+                    orderBy("title")
+                );
+
+                const querySnapshot = await getDocs(q);
+
+                // Clear skeleton loaders
+                Object.values(courseGrids).forEach(grid => grid.innerHTML = '');
+
+                querySnapshot.forEach((doc) => {
+                    const course = doc.data();
+                    const courseId = doc.id;
+
+                    // Early access check
+                    if (course.status === 'early_access' && !['elder', 'founder'].includes(currentUserData.membershipTier)) {
+                        return; // Skip this course if user doesn't have early access
+                    }
+
+                    const courseCard = createCourseCard(course, courseId);
+                    if (courseGrids[course.level]) {
+                        courseGrids[course.level].appendChild(courseCard);
+                    }
+                });
+
+                // Display message if a category is empty
+                Object.values(courseGrids).forEach(grid => {
+                    if (grid.innerHTML === '') {
+                        grid.innerHTML = '<p style="color: var(--text-secondary);">Courses coming soon...</p>';
+                    }
+                });
+            } catch (error) {
+                console.error("Error loading courses:", error);
+                Object.values(courseGrids).forEach(grid => {
+                    grid.innerHTML = '<p style="color: var(--error-color);">Could not load courses. Please try refreshing.</p>';
+                });
+            }
+        }
+
+        function createCourseCard(course, courseId) {
+            const card = document.createElement('div');
+            card.className = 'course-card';
+
+            let access = {
+                statusText: 'Locked',
+                statusClass: 'locked',
+                buttonText: 'Upgrade to Unlock',
+                buttonClass: 'btn-upgrade',
+                isLocked: true
+            };
+
+            // Determine access level based on user's membership tier
+            const userTier = currentUserData.membershipTier;
+            if (['villager', 'patron', 'elder', 'founder'].includes(userTier) || (course.status === 'early_access' && ['elder', 'founder'].includes(userTier))) {
+                access = {
+                    statusText: 'Full Access',
+                    statusClass: 'full-access',
+                    buttonText: 'View Course',
+                    buttonClass: 'btn-view-course',
+                    isLocked: false
+                };
+            } else if (userTier === 'apprentice' && course.level === 'Beginner') {
+                access = {
+                    statusText: 'Limited Access',
+                    statusClass: 'limited-access',
+                    buttonText: 'View Course',
+                    buttonClass: 'btn-view-course',
+                    isLocked: false
+                };
+            }
+
+            if (access.isLocked) {
+                card.classList.add('locked');
+            }
+
+            card.innerHTML = `
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3>${course.title.replace(/(<)/g, "&lt;").replace(/(>)/g, "&gt;")}</h3>
+                        <span class="access-status ${access.statusClass}">${access.statusText}</span>
+                    </div>
+                    <p class="course-instructor">By ${course.instructorName.replace(/(<)/g, "&lt;").replace(/(>)/g, "&gt;")}</p>
+                </div>
+                <div class="card-footer">
+                    <a href="#" class="action-btn ${access.buttonClass}" data-course-id="${courseId}">${access.buttonText}</a>
+                </div>
+            `;
+
+            // Add event listener to the button
+            const button = card.querySelector('a');
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (access.buttonClass === 'btn-view-course') {
+                    window.location.href = `course-details.html?id=${courseId}`;
+                } else {
+                    alert("Unlock this course and more by becoming a Villager or higher!");
+                    window.location.href = 'charter.html';
+                }
+            });
+
+            return card;
+        }
+
+        // --- Logout ---
+        logoutButton.addEventListener('click', () => {
+            signOut(auth).then(() => {
+                window.location.href = 'index.html';
+            });
+        });
+
+    </script>
+</body>
+
+</html>

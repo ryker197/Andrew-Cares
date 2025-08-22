@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Village Charter - Andrew Cares Village</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:wght@400;700&family=Montserrat:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* --- CSS STYLES --- */
+
+        /* 1. Global Styles & Variables */
+        :root {
+            --background-color: #FCFBF8;
+            --text-primary: #333333;
+            --text-secondary: #555555;
+            --color-primary: #B38B00;
+            /* Rich Gold */
+            --color-secondary: #001F3F;
+            /* Deep Navy Blue */
+            --card-bg: #FFFFFF;
+            --border-color: #EAEAEA;
+            --founder-gold: linear-gradient(145deg, #FFD700, #B38B00);
+            --founder-text: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* 2. Header Styles */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+            text-decoration: none;
+        }
+
+        .header-actions .action-btn {
+            background-color: var(--color-primary);
+            border: 1px solid var(--color-primary);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .header-actions .action-btn:hover {
+            background-color: #9c7a00;
+        }
+
+        /* 3. Main Content & Charter Section */
+        .charter-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .charter-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .charter-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: var(--color-secondary);
+        }
+
+        .charter-header p {
+            font-family: 'Lora', serif;
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 1rem auto 0 auto;
+        }
+
+        .divider {
+            width: 100px;
+            height: 3px;
+            background-color: var(--color-primary);
+            margin: 2rem auto;
+        }
+
+        /* 4. Tiers Grid */
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
+        .tier-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tier-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .tier-header {
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tier-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--color-secondary);
+        }
+
+        .tier-header .tier-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-top: 0.5rem;
+        }
+
+        .tier-header .tier-price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .tier-features {
+            flex-grow: 1;
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .tier-features li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .tier-features li .fa-check-circle {
+            color: var(--color-primary);
+            margin-right: 0.7rem;
+            margin-top: 4px;
+        }
+
+        .tier-features li .fa-times-circle {
+            color: #ccc;
+            margin-right: 0.7rem;
+            margin-top: 4px;
+        }
+
+        .tier-card .action-btn {
+            width: 100%;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .tier-card .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .tier-card .btn-secondary:hover {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .tier-card .btn-primary {
+            background-color: var(--color-primary);
+            border: 1px solid var(--color-primary);
+            color: white;
+        }
+
+        .tier-card .btn-primary:hover {
+            background-color: #9c7a00;
+        }
+
+        /* Special styling for Founder tier */
+        .tier-card.founder {
+            background: var(--founder-gold);
+            color: var(--founder-text);
+            border: none;
+        }
+
+        .tier-card.founder .tier-header h2,
+        .tier-card.founder .tier-header .tier-price,
+        .tier-card.founder .tier-features li .fa-check-circle {
+            color: var(--founder-text);
+        }
+
+        .tier-card.founder .tier-header {
+            border-bottom-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .tier-card.founder .action-btn {
+            background-color: var(--founder-text);
+            color: var(--color-primary);
+            border: none;
+        }
+
+        .tier-card.founder .action-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .tiers-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .tiers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. HTML: Header -->
+    <header class="main-header">
+        <a href="index.html" class="logo">Andrew Cares Village</a>
+        <div class="header-actions">
+            <a href="#" id="loginBtn" class="action-btn">Sign In / Join</a>
+        </div>
+    </header>
+
+    <!-- 2. HTML: Main Content -->
+    <main class="charter-container">
+        <section class="charter-header">
+            <h1>The Village Charter</h1>
+            <p>The Andrew Cares Village is built by its members, for its members. Your contribution helps us fairly
+                compensate our expert instructors, maintain our shared digital space, and ensure every member is as
+                committed to growth as you are. Choose the level of contribution that best supports your journey.</p>
+            <div class="divider"></div>
+        </section>
+
+        <section class="tiers-grid">
+            <!-- Tier 1: Apprentice -->
+            <div class="tier-card">
+                <div class="tier-header">
+                    <h2>Apprentice</h2>
+                    <p class="tier-price">Free <span>Forever</span></p>
+                </div>
+                <ul class="tier-features">
+                    <li><i class="fas fa-check-circle"></i>Limited Course Access (First 2-3 lessons of Beginner courses)
+                    </li>
+                    <li><i class="fas fa-check-circle"></i>Read-Only Access to Village Square</li>
+                    <li><i class="fas fa-check-circle"></i>Weekly "Village Voice" Email</li>
+                    <li><i class="fas fa-check-circle"></i>Profile Creation</li>
+                    <li style="opacity: 0.5;"><i class="fas fa-times-circle"></i>Full Community Participation</li>
+                    <li style="opacity: 0.5;"><i class="fas fa-times-circle"></i>Live Q&A Sessions</li>
+                </ul>
+                <a href="#" class="action-btn btn-secondary" data-tier="apprentice">Start as an Apprentice</a>
+            </div>
+
+            <!-- Tier 2: Villager -->
+            <div class="tier-card">
+                <div class="tier-header">
+                    <h2>Villager</h2>
+                    <p class="tier-price">NGN 15,000 <span>/ month</span></p>
+                </div>
+                <ul class="tier-features">
+                    <li><i class="fas fa-check-circle"></i><b>Full, Unlimited Course Access</b></li>
+                    <li><i class="fas fa-check-circle"></i><b>Full Community Participation</b></li>
+                    <li><i class="fas fa-check-circle"></i>Access to Instructor Announcements</li>
+                    <li><i class="fas fa-check-circle"></i>All Apprentice benefits</li>
+                    <li style="opacity: 0.5;"><i class="fas fa-times-circle"></i>Live Q&A Sessions</li>
+                    <li style="opacity: 0.5;"><i class="fas fa-times-circle"></i>Downloadable Resources</li>
+                </ul>
+                <a href="#" class="action-btn btn-primary" data-tier="villager" data-price="1500000"
+                    data-plan="PLN_xxxxxxxx">Become a Villager</a>
+            </div>
+
+            <!-- Tier 3: Patron -->
+            <div class="tier-card">
+                <div class="tier-header">
+                    <h2>Patron</h2>
+                    <p class="tier-price">NGN 40,000 <span>/ quarter</span></p>
+                </div>
+                <ul class="tier-features">
+                    <li><i class="fas fa-check-circle"></i><b>Monthly Live Q&A Sessions</b></li>
+                    <li><i class="fas fa-check-circle"></i><b>Downloadable Resources Library</b></li>
+                    <li><i class="fas fa-check-circle"></i>Exclusive "Patron's Lounge" Forum</li>
+                    <li><i class="fas fa-check-circle"></i>"Patron" Profile Badge</li>
+                    <li><i class="fas fa-check-circle"></i>All Villager benefits</li>
+                    <li style="opacity: 0.5;"><i class="fas fa-times-circle"></i>1-on-1 Mentorship</li>
+                </ul>
+                <a href="#" class="action-btn btn-primary" data-tier="patron" data-price="4000000"
+                    data-plan="PLN_yyyyyyyy">Become a Patron</a>
+            </div>
+
+            <!-- Tier 4: Elder -->
+            <div class="tier-card">
+                <div class="tier-header">
+                    <h2>Elder</h2>
+                    <p class="tier-price">NGN 120,000 <span>/ year</span></p>
+                </div>
+                <ul class="tier-features">
+                    <li><i class="fas fa-check-circle"></i><b>Quarterly 1-on-1 Mentorship</b></li>
+                    <li><i class="fas fa-check-circle"></i><b>Early Access to New Courses</b></li>
+                    <li><i class="fas fa-check-circle"></i>Vote on Future Village Polls</li>
+                    <li><i class="fas fa-check-circle"></i>"Elder's Council" Private Group</li>
+                    <li><i class="fas fa-check-circle"></i>"Elder" Profile Badge</li>
+                    <li><i class="fas fa-check-circle"></i>All Patron benefits</li>
+                </ul>
+                <a href="#" class="action-btn btn-primary" data-tier="elder" data-price="12000000"
+                    data-plan="PLN_zzzzzzzz">Become an Elder</a>
+            </div>
+
+            <!-- Tier 5: Founder -->
+            <div class="tier-card founder">
+                <div class="tier-header">
+                    <h2>Founder</h2>
+                    <p class="tier-price">NGN 500,000 <span>One-Time</span></p>
+                </div>
+                <ul class="tier-features">
+                    <li><i class="fas fa-check-circle"></i><b>Lifetime Access to Everything</b></li>
+                    <li><i class="fas fa-check-circle"></i>Permanent "Founder" Status</li>
+                    <li><i class="fas fa-check-circle"></i>Name on the "Founder's Wall"</li>
+                    <li><i class="fas fa-check-circle"></i>All Elder benefits, forever</li>
+                </ul>
+                <a href="#" class="action-btn" data-tier="founder" data-price="50000000">Build a Legacy</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script type="module">
+        // --- Firebase SDK Imports ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+        // --- Firebase Configuration ---
+       const firebaseConfig = {
+  apiKey: "AIzaSyAM8S_LtlBaqfp7WoU6xLdaEMIyW_cZHRc",
+  authDomain: "andrew-cares-village-f4cb6.firebaseapp.com",
+  projectId: "andrew-cares-village-f4cb6",
+  storageBucket: "andrew-cares-village-f4cb6.firebasestorage.app",
+  messagingSenderId: "255087116955",
+  appId: "1:255087116955:web:84360ee1f13888f9b83c3e"
+};
+
+
+        // --- Paystack Configuration ---
+        // IMPORTANT: Replace with your actual Paystack Public Key
+        const PAYSTACK_PUBLIC_KEY = "pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+
+        // --- Initialize Firebase ---
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // --- DOM Element Selection ---
+        const loginBtn = document.getElementById('loginBtn');
+        const tierButtons = document.querySelectorAll('.action-btn[data-tier]');
+
+        // --- Authentication State Observer ---
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // User is signed in.
+                loginBtn.textContent = 'Go to Village';
+                loginBtn.href = 'home.html';
+            } else {
+                // User is signed out.
+                loginBtn.textContent = 'Sign In / Join';
+                loginBtn.href = 'index.html'; // Or trigger modal on the same page
+            }
+        });
+
+        // --- Tier Selection Logic ---
+        tierButtons.forEach(button => {
+            button.addEventListener('click', async (e) => {
+                e.preventDefault();
+
+                const tier = button.dataset.tier;
+                const price = button.dataset.price; // In kobo
+                const plan = button.dataset.plan; // For subscriptions
+
+                // Check if user is logged in
+                const user = auth.currentUser;
+                if (!user) {
+                    // If not logged in, redirect to index page to sign up first.
+                    // Pass the intended tier so the index page can handle it after login.
+                    alert("Please sign up or log in first to choose a plan.");
+                    window.location.href = `index.html?tier=${tier}`; // A more advanced implementation could use this query param
+                    return;
+                }
+
+                // Check if user is already on a paid plan
+                const userDocRef = doc(db, "users", user.uid);
+                const userDocSnap = await getDoc(userDocRef);
+                const userData = userDocSnap.data();
+
+                if (userData.membershipTier !== 'apprentice') {
+                    alert(`You are already on the ${userData.membershipTier} plan. Please manage your subscription from your profile.`);
+                    return;
+                }
+
+                // Handle the free Apprentice tier
+                if (tier === 'apprentice') {
+                    alert("You are already on the Apprentice plan. Welcome to the Village!");
+                    window.location.href = 'home.html';
+                    return;
+                }
+
+                // Handle Paid Tiers with Paystack
+                handlePayment(user, tier, price, plan);
+            });
+        });
+
+        function handlePayment(user, tier, price, plan) {
+            const paystackOptions = {
+                key: PAYSTACK_PUBLIC_KEY,
+                email: user.email,
+                amount: price, // Amount in kobo
+                currency: "NGN",
+                ref: `ACV-${tier}-${Date.now()}`, // Unique reference
+                metadata: {
+                    user_id: user.uid,
+                    tier: tier,
+                },
+                callback: function (response) {
+                    // This callback is executed when payment is successful.
+                    // The primary logic should be handled by a secure webhook on the backend.
+                    // This is for client-side feedback only.
+                    alert('Payment successful! Your access is being updated. Redirecting...');
+                    window.location.href = 'home.html';
+                },
+                onClose: function () {
+                    alert('Transaction was not completed.');
+                }
+            };
+
+            // If it's a subscription plan, add the plan code
+            if (plan) {
+                paystackOptions.plan = plan;
+            }
+
+            const handler = PaystackPop.setup(paystackOptions);
+            handler.openIframe();
+        }
+
+    </script>
+</body>
+
+</html>

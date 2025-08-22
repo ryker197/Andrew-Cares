@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - Andrew Cares Village</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:wght@400;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* --- CSS STYLES --- */
+
+        /* 1. Global Styles & Variables */
+        :root {
+            --background-color: #F4F2ED;
+            --text-primary: #333333;
+            --text-secondary: #555555;
+            --color-primary: #B38B00; /* Rich Gold */
+            --color-secondary: #001F3F; /* Deep Navy Blue */
+            --card-bg: #FFFFFF;
+            --border-color: #EAEAEA;
+            --hover-bg: #F9F9F9;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-color );
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* 2. Header Styles (Consistent) */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.5rem; color: var(--color-secondary); }
+        .main-nav { display: flex; gap: 2rem; }
+        .main-nav a { font-weight: 500; color: var(--text-secondary); padding-bottom: 5px; border-bottom: 2px solid transparent; transition: color 0.3s, border-bottom-color 0.3s; }
+        .main-nav a:hover { color: var(--color-primary); }
+        .header-actions { display: flex; align-items: center; gap: 1.5rem; }
+        .user-profile { position: relative; display: flex; align-items: center; gap: 0.7rem; cursor: pointer; }
+        .user-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-color); }
+        .user-name { font-weight: 500; }
+        .profile-dropdown { display: none; position: absolute; top: 120%; right: 0; background-color: var(--card-bg); border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); width: 200px; overflow: hidden; z-index: 1001; }
+        .user-profile:hover .profile-dropdown { display: block; }
+        .profile-dropdown a, .profile-dropdown button { display: block; width: 100%; padding: 0.8rem 1.2rem; background: none; border: none; text-align: left; cursor: pointer; font-size: 0.95rem; }
+        .profile-dropdown a:hover, .profile-dropdown button:hover { background-color: var(--hover-bg); }
+        .profile-dropdown .logout-button { color: #D32F2F; }
+
+        /* 3. Course Details Layout */
+        .course-container {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 2rem;
+            max-width: 1800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .video-content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Video Player */
+        .video-player-wrapper {
+            position: relative;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background-color: #000;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .video-player-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .video-player-wrapper .placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .video-player-wrapper .placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Lesson Details */
+        .lesson-details {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .lesson-details h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-details .instructor-info {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .lesson-details .lesson-description {
+            line-height: 1.7;
+        }
+
+        /* Curriculum Sidebar */
+        .curriculum-sidebar {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            height: fit-content;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .curriculum-sidebar h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .lesson-list {
+            list-style-type: none;
+        }
+
+        .lesson-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .lesson-item:hover {
+            background-color: var(--hover-bg);
+        }
+        
+        .lesson-item.active {
+            background-color: var(--color-primary);
+            color: white;
+        }
+        
+        .lesson-item.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background-color: #f1f1f1;
+        }
+        
+        .lesson-item.locked:hover {
+            background-color: #f1f1f1;
+        }
+
+        .lesson-item .lesson-icon {
+            font-size: 1.2rem;
+            margin-right: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .lesson-item.active .lesson-icon {
+            color: white;
+        }
+        
+        .lesson-item.locked .lesson-icon {
+            color: #999;
+        }
+
+        .lesson-title {
+            flex-grow: 1;
+            font-weight: 500;
+        }
+
+        /* Skeleton Loader */
+        .skeleton { animation: skeleton-loading 1s linear infinite alternate; }
+        @keyframes skeleton-loading { 0% { background-color: hsl(200, 20%, 80%); } 100% { background-color: hsl(200, 20%, 95%); } }
+        .skeleton-rect { border-radius: 8px; }
+        .skeleton-text { height: 16px; border-radius: 4px; margin-bottom: 10px; }
+
+    </style>
+</head>
+<body>
+
+    <!-- 1. HTML: Header -->
+    <header class="main-header">
+        <a href="home.html" class="logo">Andrew Cares Village</a>
+        <nav class="main-nav">
+            <a href="home.html">Home</a>
+            <a href="forex.html" id="nav-forex">Forex Training</a>
+            <a href="fitness.html" id="nav-fitness">Fitness Training</a>
+            <a href="karate.html" id="nav-karate">Karate Training</a>
+        </nav>
+        <div class="header-actions">
+            <div id="userProfile" class="user-profile">
+                <img id="userAvatar" src="" alt="User Avatar" class="user-avatar">
+                <span id="userName" class="user-name">Loading...</span>
+                <div class="profile-dropdown">
+                    <a href="profile.html">My Profile</a>
+                    <a href="messages.html">Messages</a>
+                    <button id="logoutButton" class="logout-button">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HTML: Main Content -->
+    <main class="course-container">
+        <div class="video-content-area">
+            <!-- Video Player -->
+            <div class="video-player-wrapper" id="videoPlayerWrapper">
+                <!-- Skeleton Loader -->
+                <div class="skeleton skeleton-rect" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></div>
+            </div>
+
+            <!-- Lesson Details -->
+            <div class="lesson-details" id="lessonDetails">
+                <!-- Skeleton Loader -->
+                <div class="skeleton skeleton-text" style="width: 70%; height: 40px; margin-bottom: 1rem;"></div>
+                <div class="skeleton skeleton-text" style="width: 40%; margin-bottom: 1.5rem;"></div>
+                <div class="skeleton skeleton-text"></div>
+                <div class="skeleton skeleton-text" style="width: 90%;"></div>
+                <div class="skeleton skeleton-text" style="width: 60%;"></div>
+            </div>
+        </div>
+
+        <aside class="curriculum-sidebar">
+            <h2 id="courseTitleSidebar">Loading Course...</h2>
+            <ul class="lesson-list" id="lessonList">
+                <!-- Skeleton Loader -->
+                <li class="skeleton skeleton-text" style="height: 50px;"></li>
+                <li class="skeleton skeleton-text" style="height: 50px;"></li>
+                <li class="skeleton skeleton-text" style="height: 50px;"></li>
+            </ul>
+        </aside>
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script type="module">
+        // --- Firebase SDK Imports ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+        // --- Firebase Configuration ---
+       const firebaseConfig = {
+            apiKey: "AIzaSyAM8S_LtlBaqfp7WoU6xLdaEMIyW_cZHRc",
+            authDomain: "andrew-cares-village-f4cb6.firebaseapp.com",
+            projectId: "andrew-cares-village-f4cb6",
+            storageBucket: "andrew-cares-village-f4cb6.firebasestorage.app",
+            messagingSenderId: "255087116955",
+            appId: "1:255087116955:web:84360ee1f13888f9b83c3e"
+        };
+
+
+        // --- Initialize Firebase ---
+        const app = initializeApp(firebaseConfig );
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // --- Global State ---
+        let currentUser = null;
+        let currentUserData = null;
+        let courseId = null;
+        let courseData = null;
+        let lessons = [];
+
+        // --- DOM Elements ---
+        const userNameEl = document.getElementById('userName');
+        const userAvatarEl = document.getElementById('userAvatar');
+        const logoutButton = document.getElementById('logoutButton');
+        const videoPlayerWrapper = document.getElementById('videoPlayerWrapper');
+        const lessonDetailsEl = document.getElementById('lessonDetails');
+        const courseTitleSidebarEl = document.getElementById('courseTitleSidebar');
+        const lessonListEl = document.getElementById('lessonList');
+
+        // --- Get Course ID from URL ---
+        function getCourseId() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('id');
+        }
+
+        // --- Authentication Observer ---
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                courseId = getCourseId();
+                if (!courseId) {
+                    alert("No course specified.");
+                    window.location.href = 'home.html';
+                    return;
+                }
+
+                const userDocRef = doc(db, "users", user.uid);
+                const userDocSnap = await getDoc(userDocRef);
+
+                if (userDocSnap.exists()) {
+                    currentUserData = userDocSnap.data();
+                    
+                    // Standard access control checks
+                    if (currentUserData.isBlocked) {
+                        alert("Your account has been blocked.");
+                        signOut(auth);
+                        return;
+                    }
+
+                    updateHeaderUI();
+                    loadCourseAndLessons();
+
+                } else {
+                    window.location.href = 'index.html';
+                }
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        function updateHeaderUI() {
+            userNameEl.textContent = currentUserData.name;
+            userAvatarEl.src = currentUserData.avatarUrl || 'https://via.placeholder.com/150/001F3F/FFFFFF?text=' + currentUserData.name.charAt(0 );
+        }
+
+        // --- Data Loading and Rendering ---
+        async function loadCourseAndLessons() {
+            try {
+                // 1. Fetch Course Data
+                const courseRef = doc(db, "courses", courseId);
+                const courseSnap = await getDoc(courseRef);
+
+                if (!courseSnap.exists()) {
+                    alert("Course not found.");
+                    window.location.href = 'home.html';
+                    return;
+                }
+                courseData = courseSnap.data();
+                
+                // 2. Fetch Lessons Sub-collection
+                const lessonsRef = collection(db, "courses", courseId, "lessons");
+                const q = query(lessonsRef, orderBy("order"));
+                const lessonsSnap = await getDocs(q);
+                lessons = lessonsSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                // 3. Render the page
+                renderPage();
+
+            } catch (error) {
+                console.error("Error loading course details:", error);
+                alert("Could not load course. Please try again.");
+            }
+        }
+
+        function renderPage() {
+            // Update nav link to be active
+            const navLink = document.getElementById(`nav-${courseData.discipline.toLowerCase()}`);
+            if (navLink) {
+                navLink.classList.add('active');
+            }
+            
+            // Update sidebar title
+            courseTitleSidebarEl.textContent = courseData.title;
+
+            // Render lesson list
+            lessonListEl.innerHTML = '';
+            const userTier = currentUserData.membershipTier;
+            const isApprenticeOnBeginner = userTier === 'apprentice' && courseData.level === 'Beginner';
+            const hasFullAccess = ['villager', 'patron', 'elder', 'founder'].includes(userTier);
+
+            lessons.forEach((lesson, index) => {
+                const isLocked = !(hasFullAccess || (isApprenticeOnBeginner && index < 3));
+                const lessonItem = createLessonListItem(lesson, isLocked);
+                lessonListEl.appendChild(lessonItem);
+            });
+
+            // Load the first accessible lesson by default
+            const firstAccessibleLessonIndex = lessons.findIndex((lesson, index) => {
+                return hasFullAccess || (isApprenticeOnBeginner && index < 3);
+            });
+
+            if (firstAccessibleLessonIndex !== -1) {
+                selectLesson(lessons[firstAccessibleLessonIndex].id);
+            } else {
+                // Handle case where no lessons are accessible (e.g., apprentice on intermediate course)
+                displayLockedCoursePlaceholder();
+            }
+        }
+
+        function createLessonListItem(lesson, isLocked) {
+            const item = document.createElement('li');
+            item.className = 'lesson-item';
+            item.dataset.lessonId = lesson.id;
+
+            if (isLocked) {
+                item.classList.add('locked');
+                item.innerHTML = `
+                    <span class="lesson-icon"><i class="fas fa-lock"></i></span>
+                    <span class="lesson-title">${lesson.title.replace(/(<)/g, "&lt;").replace(/(>)/g, "&gt;")}</span>
+                `;
+                item.addEventListener('click', () => {
+                    alert("Upgrade your membership to access this lesson.");
+                    window.location.href = 'charter.html';
+                });
+            } else {
+                item.innerHTML = `
+                    <span class="lesson-icon"><i class="far fa-play-circle"></i></span>
+                    <span class="lesson-title">${lesson.title.replace(/(<)/g, "&lt;").replace(/(>)/g, "&gt;")}</span>
+                `;
+                item.addEventListener('click', () => selectLesson(lesson.id));
+            }
+            return item;
+        }
+
+        function selectLesson(lessonId) {
+            // Find the lesson data
+            const lesson = lessons.find(l => l.id === lessonId);
+            if (!lesson) return;
+
+            // Update active state in the list
+            document.querySelectorAll('.lesson-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.lessonId === lessonId);
+            });
+
+            // Update video player
+            // Assuming videoUrl is a YouTube embed URL like "https://www.youtube.com/embed/VIDEO_ID"
+            videoPlayerWrapper.innerHTML = `<iframe src="${lesson.videoUrl}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+
+            // Update lesson details
+            lessonDetailsEl.innerHTML = `
+                <h1>${lesson.title.replace(/(< )/g, "&lt;").replace(/(>)/g, "&gt;")}</h1>
+                <p class="instructor-info">An essential lesson from the "${courseData.title.replace(/(<)/g, "&lt;").replace(/(>)/g, "&gt;")}" course by ${courseData.instructorName.replace(/(<)/g, "&lt;").replace(/(>)/g, "&gt;")}.</p>
+                <div class="lesson-description">
+                    <p>${lesson.description.replace(/(<)/g, "&lt;").replace(/(>)/g, "&gt;")}</p>
+                </div>
+            `;
+        }
+
+        function displayLockedCoursePlaceholder() {
+            videoPlayerWrapper.innerHTML = `
+                <div class="placeholder">
+                    <i class="fas fa-lock"></i>
+                    <h2>This course is locked</h2>
+                    <p>Upgrade your membership to gain access.</p>
+                </div>
+            `;
+            lessonDetailsEl.innerHTML = `
+                <h1>${courseData.title.replace(/(<)/g, "&lt;").replace(/(>)/g, "&gt;")}</h1>
+                <p>This course requires a Villager membership or higher. Please upgrade to begin your training.</p>
+            `;
+        }
+
+        // --- Logout ---
+        logoutButton.addEventListener('click', () => {
+            signOut(auth).then(() => {
+                window.location.href = 'index.html';
+            });
+        });
+
+    </script>
+</body>
+</html>

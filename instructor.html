@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructor's Dojo - Andrew Cares Village</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* --- CSS STYLES --- */
+
+        /* 1. Global Styles & Variables */
+        :root {
+            --background-color: #F4F2ED;
+            --text-primary: #333333;
+            --text-secondary: #555555;
+            --color-primary: #B38B00;
+            /* Rich Gold */
+            --color-secondary: #001F3F;
+            /* Deep Navy Blue */
+            --card-bg: #FFFFFF;
+            --border-color: #EAEAEA;
+            --hover-bg: #F9F9F9;
+            --success-bg: #e8f5e9;
+            --success-text: #2e7d32;
+            --pending-bg: #fff3e0;
+            --pending-text: #ef6c00;
+            --draft-bg: #f5f5f5;
+            --draft-text: #616161;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 2. Header Styles (Consistent) */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .user-profile-nav {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            cursor: pointer;
+        }
+
+        .user-avatar-nav {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+        }
+
+        .user-name-nav {
+            font-weight: 500;
+        }
+
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            width: 200px;
+            overflow: hidden;
+            z-index: 1001;
+        }
+
+        .user-profile-nav:hover .profile-dropdown {
+            display: block;
+        }
+
+        .profile-dropdown a,
+        .profile-dropdown button {
+            display: block;
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .profile-dropdown a:hover,
+        .profile-dropdown button:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .profile-dropdown .logout-button {
+            color: #D32F2F;
+        }
+
+        /* 3. Dashboard Layout */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--color-secondary);
+        }
+
+        .dashboard-header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .dashboard-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .tab-link {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            color: var(--text-secondary);
+        }
+
+        .tab-link.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 4. General Dashboard Styles */
+        .widget {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .widget-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+        }
+
+        .action-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--color-primary);
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .action-btn:hover {
+            background-color: #9c7a00;
+        }
+
+        /* 5. My Curriculum Tab Styles */
+        .course-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .course-table th,
+        .course-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .course-table th {
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-badge.published {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .status-badge.pending-review {
+            background-color: var(--pending-bg);
+            color: var(--pending-text);
+        }
+
+        .status-badge.draft {
+            background-color: var(--draft-bg);
+            color: var(--draft-text);
+        }
+
+        .table-actions a {
+            color: var(--color-primary);
+            margin-right: 1rem;
+            font-weight: 500;
+        }
+
+        /* 6. Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-overlay.visible {
+            display: flex;
+        }
+
+        .modal-container {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--color-secondary);
+        }
+
+        .close-modal-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+        }
+
+        .modal-submit-btn {
+            padding: 1rem;
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. HTML: Header -->
+    <header class="main-header">
+        <a href="home.html" class="logo">Andrew Cares Village</a>
+        <div class="header-actions">
+            <div id="userProfileNav" class="user-profile-nav">
+                <img id="userAvatarNav" src="" alt="User Avatar" class="user-avatar-nav">
+                <span id="userNameNav" class="user-name-nav">Loading...</span>
+                <div class="profile-dropdown">
+                    <a href="profile.html">My Profile</a>
+                    <a href="messages.html">Messages</a>
+                    <button id="logoutButton" class="logout-button">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HTML: Main Content -->
+    <main class="dashboard-container" id="dashboardContainer">
+        <div class="dashboard-header">
+            <h1>Instructor's Dojo</h1>
+            <p id="welcomeMessage">Welcome, sensei. Your space to create, manage, and inspire.</p>
+        </div>
+
+        <nav class="dashboard-tabs">
+            <a class="tab-link active" data-tab="curriculum">My Curriculum</a>
+            <a class="tab-link" data-tab="analytics">Student Analytics</a>
+            <a class="tab-link" data-tab="announcements">Announcements</a>
+            <a class="tab-link" data-tab="circle">Instructor's Circle</a>
+        </nav>
+
+        <!-- Tab Content: My Curriculum -->
+        <div id="tab-curriculum" class="tab-content active">
+            <div class="widget">
+                <div class="widget-header">
+                    <h2 class="widget-title">Your Courses</h2>
+                    <button class="action-btn" id="createNewCourseBtn">Create New Course</button>
+                </div>
+                <div class="widget-body">
+                    <table class="course-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Discipline</th>
+                                <th>Level</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="courseTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 2rem;">Loading your courses...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: Other Tabs (Placeholder) -->
+        <div id="tab-analytics" class="tab-content">
+            <p>Student analytics will be available here.</p>
+        </div>
+        <div id="tab-announcements" class="tab-content">
+            <p>Create and manage announcements for your students here.</p>
+        </div>
+        <div id="tab-circle" class="tab-content">
+            <p>The private forum for instructors will be here.</p>
+        </div>
+    </main>
+
+    <!-- 3. HTML: Create/Edit Course Modal -->
+    <div id="courseModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 id="modalTitle">Create New Course</h2>
+                <button id="closeModalBtn" class="close-modal-btn">&times;</button>
+            </div>
+            <form id="courseForm" class="modal-form">
+                <input type="hidden" id="courseId">
+                <div class="form-group">
+                    <label for="courseTitle">Course Title</label>
+                    <input type="text" id="courseTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseDiscipline">Discipline</label>
+                    <select id="courseDiscipline" required>
+                        <option value="Forex">Forex</option>
+                        <option value="Fitness">Fitness</option>
+                        <option value="Karate">Karate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="courseLevel">Level</label>
+                    <select id="courseLevel" required>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+                <button type="submit" class="modal-submit-btn">Save Course</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script type="module">
+        // --- Firebase SDK Imports ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc, collection, query, where, getDocs, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+        // --- Firebase Configuration ---
+        const firebaseConfig = {
+                apiKey: "AIzaSyAM8S_LtlBaqfp7WoU6xLdaEMIyW_cZHRc",
+                authDomain: "andrew-cares-village-f4cb6.firebaseapp.com",
+                projectId: "andrew-cares-village-f4cb6",
+                storageBucket: "andrew-cares-village-f4cb6.firebasestorage.app",
+                messagingSenderId: "255087116955",
+                appId: "1:255087116955:web:84360ee1f13888f9b83c3e"
+            };
+
+        // --- Initialize Firebase ---
+        const app = initializeApp(firebaseConfig );
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // --- Global State ---
+        let currentAuthUser = null;
+        let currentAuthUserData = null;
+
+        // --- DOM Elements ---
+        const userNameNavEl = document.getElementById('userNameNav');
+        const userAvatarNavEl = document.getElementById('userAvatarNav');
+        const logoutButton = document.getElementById('logoutButton');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        const courseTableBody = document.getElementById('courseTableBody');
+        const createNewCourseBtn = document.getElementById('createNewCourseBtn');
+        const courseModal = document.getElementById('courseModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const courseForm = document.getElementById('courseForm');
+
+        // --- Authentication & Authorization ---
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentAuthUser = user;
+                const authUserDocRef = doc(db, "users", currentAuthUser.uid);
+                const authUserSnap = await getDoc(authUserDocRef);
+
+                if (authUserSnap.exists()) {
+                    currentAuthUserData = authUserSnap.data();
+                    // **AUTHORIZATION CHECK**
+                    if (currentAuthUserData.role !== 'instructor') {
+                        alert("Access Denied. This page is for instructors only.");
+                        window.location.href = 'home.html';
+                        return;
+                    }
+                    initializePage();
+                } else {
+                    window.location.href = 'index.html';
+                }
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        function initializePage() {
+            updateHeaderUI();
+            setupTabs();
+            loadCourses();
+            setupModal();
+        }
+
+        function updateHeaderUI() {
+            userNameNavEl.textContent = currentAuthUserData.name;
+            userAvatarNavEl.src = currentAuthUserData.avatarUrl || 'https://via.placeholder.com/150/001F3F/FFFFFF?text=' + currentAuthUserData.name.charAt(0 );
+            welcomeMessage.textContent = `Welcome, Sensei ${currentAuthUserData.name.split(' ')[0]}. Your space to create, manage, and inspire.`;
+        }
+
+        // --- Tab Functionality ---
+        function setupTabs() {
+            const tabs = document.querySelectorAll('.tab-link');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    const target = tab.getAttribute('data-tab');
+                    tabContents.forEach(content => {
+                        content.classList.toggle('active', content.id === `tab-${target}`);
+                    });
+                });
+            });
+        }
+
+        // --- Course Management ---
+        async function loadCourses() {
+            courseTableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 2rem;">Loading your courses...</td></tr>';
+            
+            const coursesRef = collection(db, "courses");
+            const q = query(coursesRef, where("instructorId", "==", currentAuthUser.uid));
+            const querySnapshot = await getDocs(q);
+
+            if (querySnapshot.empty) {
+                courseTableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 2rem;">You have not created any courses yet.</td></tr>';
+                return;
+            }
+
+            courseTableBody.innerHTML = '';
+            querySnapshot.forEach(doc => {
+                const course = doc.data();
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${course.title.replace(/(<)/g, "&lt;").replace(/(>)/g, "&gt;")}</td>
+                    <td>${course.discipline}</td>
+                    <td>${course.level}</td>
+                    <td><span class="status-badge ${course.status.replace('_', '-')}">${course.status.replace('_', ' ')}</span></td>
+                    <td class="table-actions">
+                        <a href="course-editor.html?id=${doc.id}">Manage Lessons</a>
+                        <a href="#" class="edit-course-btn" data-id="${doc.id}">Edit Details</a>
+                    </td>
+                `;
+                courseTableBody.appendChild(row);
+            });
+        }
+
+        // --- Modal Functionality ---
+        function setupModal() {
+            createNewCourseBtn.addEventListener('click', () => {
+                courseForm.reset();
+                document.getElementById('courseId').value = '';
+                document.getElementById('modalTitle').textContent = 'Create New Course';
+                courseModal.classList.add('visible');
+            });
+
+            closeModalBtn.addEventListener('click', () => courseModal.classList.remove('visible'));
+            courseModal.addEventListener('click', (e) => {
+                if (e.target === courseModal) {
+                    courseModal.classList.remove('visible');
+                }
+            });
+
+            courseForm.addEventListener('submit', handleFormSubmit);
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const courseId = document.getElementById('courseId').value;
+            const courseData = {
+                title: document.getElementById('courseTitle').value,
+                discipline: document.getElementById('courseDiscipline').value,
+                level: document.getElementById('courseLevel').value,
+                instructorId: currentAuthUser.uid,
+                instructorName: currentAuthUserData.name,
+                status: 'draft', // All new courses start as drafts
+                createdAt: serverTimestamp()
+            };
+
+            try {
+                if (courseId) {
+                    // This is an update - for now, we only create
+                    // await updateDoc(doc(db, "courses", courseId), courseData);
+                } else {
+                    // Create new course
+                    await addDoc(collection(db, "courses"), courseData);
+                }
+                courseModal.classList.remove('visible');
+                loadCourses(); // Refresh the table
+            } catch (error) {
+                console.error("Error saving course:", error);
+                alert("Could not save course. Please try again.");
+            }
+        }
+
+        // --- Logout ---
+        logoutButton.addEventListener('click', () => {
+            signOut(auth).then(() => {
+                window.location.href = 'index.html';
+            });
+        });
+
+    </script>
+</body>
+
+</html>
